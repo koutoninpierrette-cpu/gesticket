@@ -1,0 +1,20 @@
+test_falsification_detectee (tests.test_blockchain.TestImmuabiliteEtConsensus.test_falsification_detectee) ... ok
+test_historique_tracable (tests.test_blockchain.TestImmuabiliteEtConsensus.test_historique_tracable) ... ok
+test_noeud_corrompu_reprend_la_chaine_valide (tests.test_blockchain.TestImmuabiliteEtConsensus.test_noeud_corrompu_reprend_la_chaine_valide) ... ok
+test_noeud_hors_ligne_se_resynchronise (tests.test_blockchain.TestImmuabiliteEtConsensus.test_noeud_hors_ligne_se_resynchronise) ... ok
+test_tous_les_noeuds_ont_la_meme_tete (tests.test_blockchain.TestImmuabiliteEtConsensus.test_tous_les_noeuds_ont_la_meme_tete) ... ok
+test_alteration_rejetee (tests.test_blockchain.TestTransactions.test_alteration_rejetee) ... ok
+test_double_depense_rejetee (tests.test_blockchain.TestTransactions.test_double_depense_rejetee) ... ok
+test_rejeu_rejete (tests.test_blockchain.TestTransactions.test_rejeu_rejete) ... ok
+test_transaction_propagee_et_minee (tests.test_blockchain.TestTransactions.test_transaction_propagee_et_minee) ... ok
+test_usurpation_rejetee (tests.test_blockchain.TestTransactions.test_usurpation_rejetee) ... ok
+test_cle_publique_sur_la_courbe (tests.test_crypto.TestCrypto.test_cle_publique_sur_la_courbe) ... ok
+test_sha256_connu (tests.test_crypto.TestCrypto.test_sha256_connu) ... ok
+test_signature_refusee_avec_autre_cle (tests.test_crypto.TestCrypto.test_signature_refusee_avec_autre_cle) ... ok
+test_signature_refusee_si_message_change (tests.test_crypto.TestCrypto.test_signature_refusee_si_message_change) ... ok
+test_signature_valide (tests.test_crypto.TestCrypto.test_signature_valide) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 5.171s
+
+OK

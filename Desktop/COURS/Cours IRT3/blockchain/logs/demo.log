@@ -1,0 +1,139 @@
+
+════════════════════════════════════════════════════════════════════════════
+ 1. BLOC 0 (génèse) : le point de départ commun de la chaîne
+════════════════════════════════════════════════════════════════════════════
+  Le bloc 0 n'a pas de bloc précédent (hash précédent = « 0 ») et ne contient
+  aucune vraie transaction : seulement un message fondateur, miné comme les autres.
+  ┌ Bloc 0 | hash 00001dbf740d157c… | précédent 0 | nonce 11255
+  │   Réseau   → Génèse       0   Bloc génèse : début de la chaîne
+  └────────────────────────────────────────────────────────────
+  hash complet      : 00001dbf740d157c65852747debf40bc0f8b38030af8625faf1c2e4ba1a050ad
+  preuve de travail : nonce 11255 → le hash commence par 0000
+  Tous les nœuds démarrent avec exactement ce bloc : c'est la référence commune.
+
+════════════════════════════════════════════════════════════════════════════
+ 2. DÉCENTRALISATION : création d'un réseau de 3 nœuds indépendants
+════════════════════════════════════════════════════════════════════════════
+  Nœud-A (opéré par Alice) adresse c303a073a0201f38…
+  Nœud-B (opéré par Bob) adresse 7cfa2e18e8da7535…
+  Nœud-C (opéré par Charlie) adresse 6ca4fb321a0dc770…
+  Chaque nœud possède SA PROPRE copie de la chaîne (à partir du bloc 0) et se synchronise avec ses pairs.
+  Nœud-A | hauteur 0  | tête 00001dbf740d… | mempool 0 | chaîne valide   | en ligne
+  Nœud-B | hauteur 0  | tête 00001dbf740d… | mempool 0 | chaîne valide   | en ligne
+  Nœud-C | hauteur 0  | tête 00001dbf740d… | mempool 0 | chaîne valide   | en ligne
+  → ✓ consensus : tous les nœuds en ligne ont la même tête de chaîne
+
+════════════════════════════════════════════════════════════════════════════
+ 3. Alice mine le bloc 1 (preuve de travail) et le réseau le propage
+════════════════════════════════════════════════════════════════════════════
+  Bloc 1 miné en 2.51s | nonce 127219 | hash 000007ac41781037b5e8dc8d7178636f03f6e502c3b4e26de8d6be5ec536008c
+  (difficulté 4 : le hash doit commencer par 0000)
+  Nœud-A | hauteur 1  | tête 000007ac4178… | mempool 0 | chaîne valide   | en ligne
+  Nœud-B | hauteur 1  | tête 000007ac4178… | mempool 0 | chaîne valide   | en ligne
+  Nœud-C | hauteur 1  | tête 000007ac4178… | mempool 0 | chaîne valide   | en ligne
+  → ✓ consensus : tous les nœuds en ligne ont la même tête de chaîne
+
+════════════════════════════════════════════════════════════════════════════
+ 4. Transactions signées : Alice paie Bob et Charlie, puis Bob mine le bloc 2
+════════════════════════════════════════════════════════════════════════════
+  ✓ acceptée  Alice → Bob 20 (soumise au nœud A)
+               → acceptée et propagée
+  ✓ acceptée  Alice → Charlie 10 (soumise au nœud A)
+               → acceptée et propagée
+  Propagation (gossip) : les transactions en attente sont déjà chez tous les nœuds :
+  Nœud-A | hauteur 1  | tête 000007ac4178… | mempool 2 | chaîne valide   | en ligne
+  Nœud-B | hauteur 1  | tête 000007ac4178… | mempool 2 | chaîne valide   | en ligne
+  Nœud-C | hauteur 1  | tête 000007ac4178… | mempool 2 | chaîne valide   | en ligne
+  → ✓ consensus : tous les nœuds en ligne ont la même tête de chaîne
+  Bob mine le bloc 2 en 0.83s (3 transactions dont la récompense)
+  Alice : 20 | Bob : 70 | Charlie : 10
+
+════════════════════════════════════════════════════════════════════════════
+ 5. Bob paie Charlie 5, Charlie mine le bloc 3
+════════════════════════════════════════════════════════════════════════════
+  ✓ acceptée  Bob → Charlie 5
+               → acceptée et propagée
+  Charlie mine le bloc 3 en 0.34s
+  Alice : 20 | Bob : 65 | Charlie : 65
+
+════════════════════════════════════════════════════════════════════════════
+ 6. SÉCURITÉ : attaques tentées par Mallory, rejetées par le réseau
+════════════════════════════════════════════════════════════════════════════
+  ✗ REJETÉE   Usurpation : Mallory prétend dépenser l'argent d'Alice
+               → la clé publique ne correspond pas à l'adresse de l'expéditeur
+  ✗ REJETÉE   Altération : montant changé de 5 à 25 après la signature d'Alice
+               → contenu modifié après signature
+  ✗ REJETÉE   Double dépense : Bob tente d'envoyer 1000 alors qu'il en a moins
+               → solde insuffisant
+  ✗ REJETÉE   Rejeu : renvoi d'une ancienne transaction valide (Alice → Bob 20)
+               → transaction déjà enregistrée dans la chaîne (tentative de rejeu)
+
+════════════════════════════════════════════════════════════════════════════
+ 7. TRAÇABILITÉ : historique complet et vérifiable du compte de Charlie
+════════════════════════════════════════════════════════════════════════════
+  bloc 2 | 23:30:02 | +10  | de   Alice    | tx 7d4b6db3… | solde cumulé : 10
+  bloc 3 | 23:30:05 | +50  | de   Réseau   | tx 767a4074… | solde cumulé : 60
+  bloc 3 | 23:30:05 | +5   | de   Bob      | tx e1460786… | solde cumulé : 65
+
+  Explorateur de blocs (copie du nœud A) :
+  ┌ Bloc 0 | hash 00001dbf740d157c… | précédent 0 | nonce 11255
+  │   Réseau   → Génèse       0   Bloc génèse : début de la chaîne
+  └────────────────────────────────────────────────────────────
+  ┌ Bloc 1 | hash 000007ac41781037… | précédent 00001dbf740d157c… | nonce 127219
+  │   Réseau   → Alice       50   récompense du bloc 1
+  └────────────────────────────────────────────────────────────
+  ┌ Bloc 2 | hash 0000df1f4d70b2cc… | précédent 000007ac41781037… | nonce 38767
+  │   Réseau   → Bob         50   récompense du bloc 2
+  │   Alice    → Bob         20   loyer
+  │   Alice    → Charlie     10   cadeau
+  └────────────────────────────────────────────────────────────
+  ┌ Bloc 3 | hash 000076d7f208da31… | précédent 0000df1f4d70b2cc… | nonce 18145
+  │   Réseau   → Charlie     50   récompense du bloc 3
+  │   Bob      → Charlie      5   remboursement
+  └────────────────────────────────────────────────────────────
+
+════════════════════════════════════════════════════════════════════════════
+ 8. IMMUABILITÉ : falsifier le passé est détecté
+════════════════════════════════════════════════════════════════════════════
+  L'opérateur du nœud C modifie SA copie du bloc 2 : Alice → Bob passe de 20 à 2000.
+  Validation de la chaîne de C : ✗ Bloc 2 : hash invalide, le contenu a été modifié
+
+  Il recalcule alors la preuve de travail du bloc 2 pour « réparer » son hash…
+  Nouveau hash du bloc 2 : 0000fc60300f3167… (re-miné en 1.53s)
+  Le bloc 3 pointe toujours vers le bloc 2 ? False  ← la chaîne est rompue, il faudrait re-miner TOUS les blocs suivants
+  Validation de la chaîne de C : ✗ Bloc 2 : transaction 3682b78f… : contenu modifié après signature
+  Et la signature d'Alice interdit de toute façon de changer le montant.
+
+════════════════════════════════════════════════════════════════════════════
+ 9. DÉCENTRALISATION : le réseau rejette la copie falsifiée et reste disponible
+════════════════════════════════════════════════════════════════════════════
+  Nœud-A | hauteur 3  | tête 000076d7f208… | mempool 0 | chaîne valide   | en ligne
+  Nœud-B | hauteur 3  | tête 000076d7f208… | mempool 0 | chaîne valide   | en ligne
+  Nœud-C | hauteur 3  | tête 000076d7f208… | mempool 0 | CHAÎNE CORROMPUE | en ligne
+  → ⚠ un nœud en ligne détient une chaîne corrompue : sa copie est rejetée par le réseau
+
+  A mine le bloc 4. C reçoit le bloc, constate que SA chaîne est invalide
+  et adopte la chaîne valide la plus longue du réseau :
+  Nœud-A | hauteur 4  | tête 00009d76a945… | mempool 0 | chaîne valide   | en ligne
+  Nœud-B | hauteur 4  | tête 00009d76a945… | mempool 0 | chaîne valide   | en ligne
+  Nœud-C | hauteur 4  | tête 00009d76a945… | mempool 0 | chaîne valide   | en ligne
+  → ✓ consensus : tous les nœuds en ligne ont la même tête de chaîne
+
+  Panne : le nœud B se déconnecte, le réseau continue sans lui.
+  Nœud-A | hauteur 5  | tête 00009a46feb4… | mempool 0 | chaîne valide   | en ligne
+  Nœud-B | hauteur 4  | tête 00009d76a945… | mempool 0 | chaîne valide   | HORS LIGNE
+  Nœud-C | hauteur 5  | tête 00009a46feb4… | mempool 0 | chaîne valide   | en ligne
+  → ✓ consensus : tous les nœuds en ligne ont la même tête de chaîne
+
+  B revient en ligne et se resynchronise avec ses pairs :
+  Nœud-A | hauteur 5  | tête 00009a46feb4… | mempool 0 | chaîne valide   | en ligne
+  Nœud-B | hauteur 5  | tête 00009a46feb4… | mempool 0 | chaîne valide   | en ligne
+  Nœud-C | hauteur 5  | tête 00009a46feb4… | mempool 0 | chaîne valide   | en ligne
+  → ✓ consensus : tous les nœuds en ligne ont la même tête de chaîne
+
+════════════════════════════════════════════════════════════════════════════
+ 10. Bilan : soldes vus par chaque nœud (identiques partout)
+════════════════════════════════════════════════════════════════════════════
+  Nœud-A : Alice : 65 | Bob : 68 | Charlie : 117
+  Nœud-B : Alice : 65 | Bob : 68 | Charlie : 117
+  Nœud-C : Alice : 65 | Bob : 68 | Charlie : 117
