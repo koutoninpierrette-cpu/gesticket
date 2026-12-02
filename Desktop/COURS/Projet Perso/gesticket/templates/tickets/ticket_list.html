@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Tickets{% endblock %}
+{% block content %}
+<h1>Tickets</h1>
+<table border="1" cellpadding="6">
+  <tr><th>Référence</th><th>Objet</th><th>Priorité</th><th>Statut</th><th>Agent</th><th>SLA</th><th>Échéance</th></tr>
+  {% for t in tickets %}
+  <tr>
+    <td><a href="{% url 'tickets:detail' t.pk %}">{{ t.reference }}</a></td>
+    <td>{{ t.title }}</td>
+    <td>{{ t.get_priority_display }}</td>
+    <td>{{ t.get_status_display }}</td>
+    <td>{{ t.agent|default:"Non attribué" }}</td>
+    <td>{{ t.sla_state }}</td>
+    <td>{{ t.resolution_due|date:"d/m/Y H:i" }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="7">Aucun ticket.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

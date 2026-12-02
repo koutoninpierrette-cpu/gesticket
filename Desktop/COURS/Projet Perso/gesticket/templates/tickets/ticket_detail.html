@@ -1,0 +1,26 @@
+{% if status_form %}
+<h2>{% if user.is_client %}Votre avis sur la résolution{% else %}Changer le statut{% endif %}</h2>
+<form method="post" action="{% url 'tickets:status' ticket.pk %}">
+  {% csrf_token %}
+  {{ status_form.as_p }}
+  <button type="submit">Mettre à jour le statut</button>
+</form>
+{% endif %}
+
+{% if assign_form %}
+<h2>Attribution</h2>
+<form method="post" action="{% url 'tickets:assign' ticket.pk %}">
+  {% csrf_token %}
+  {{ assign_form.as_p }}
+  <button type="submit">Attribuer</button>
+</form>
+{% endif %}
+
+{% if priority_form %}
+<h2>Priorité</h2>
+<form method="post" action="{% url 'tickets:priority' ticket.pk %}">
+  {% csrf_token %}
+  {{ priority_form.as_p }}
+  <button type="submit">Modifier la priorité</button>
+</form>
+{% endif %}
